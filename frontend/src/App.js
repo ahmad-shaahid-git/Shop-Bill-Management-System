@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 
 function App() {
-  const API_URL = `http://${window.location.hostname}:8000`;
+  const isLocal = window.location.hostname === "localhost" || window.location.hostname.startsWith("192.168.");
+  const API_URL = isLocal
+    ? `http://${window.location.hostname}:8000`
+    : "https://shop-bill-management-system-backend.onrender.com";
   // ================= LOGIN =================
   const [loggedIn, setLoggedIn] = useState(false);
   const [login, setLogin] = useState({ username: "", password: "" });
