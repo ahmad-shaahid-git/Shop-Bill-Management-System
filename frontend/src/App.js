@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 function App() {
+  const API_URL = `http://${window.location.hostname}:8000`;
   // ================= LOGIN =================
   const [loggedIn, setLoggedIn] = useState(false);
   const [login, setLogin] = useState({ username: "", password: "" });
@@ -22,7 +23,7 @@ function App() {
   // ================= LOGIN =================
   const handleLogin = () => {
     fetch(
-      `http://localhost:8000/login?username=${login.username}&password=${login.password}`,
+      `${API_URL}/login?username=${login.username}&password=${login.password}`,
       { method: "POST" }
     )
       .then(res => res.json())
@@ -41,13 +42,13 @@ function App() {
   }, [loggedIn]);
 
   const fetchBills = () => {
-    fetch("http://localhost:8000/bills")
+    fetch(`${API_URL}/bills`)
       .then(res => res.json())
       .then(data => setBills(data));
   };
 
   const fetchTotalSales = () => {
-    fetch("http://localhost:8000/total-sales")
+    fetch(`${API_URL}/total-sales`)
       .then(res => res.json())
       .then(data => setTotalSales(data.total_sales));
   };
@@ -60,7 +61,7 @@ function App() {
     }
 
     fetch(
-      `http://localhost:8000/bills?customer_name=${form.customer_name}&product_name=${form.product_name}&price=${form.price}&quantity=${form.quantity}`,
+      `${API_URL}/bills?customer_name=${form.customer_name}&product_name=${form.product_name}&price=${form.price}&quantity=${form.quantity}`,
       { method: "POST" }
     ).then(() => {
       fetchBills();
@@ -71,7 +72,7 @@ function App() {
 
   const updateBill = () => {
     fetch(
-      `http://localhost:8000/bills/${form.id}?customer_name=${form.customer_name}&product_name=${form.product_name}&price=${form.price}&quantity=${form.quantity}`,
+      `${API_URL}/bills/${form.id}?customer_name=${form.customer_name}&product_name=${form.product_name}&price=${form.price}&quantity=${form.quantity}`,
       { method: "PUT" }
     ).then(() => {
       fetchBills();
@@ -82,7 +83,7 @@ function App() {
 
   const deleteBill = (id) => {
     if (!window.confirm("Delete this bill?")) return;
-    fetch(`http://localhost:8000/bills/${id}`, { method: "DELETE" })
+    fetch(`${API_URL}/bills/${id}`, { method: "DELETE" })
       .then(() => {
         fetchBills();
         fetchTotalSales();
@@ -101,14 +102,14 @@ function App() {
 
   // ================= SEARCH =================
   const searchBills = () => {
-    fetch(`http://localhost:8000/search?keyword=${search}`)
+    fetch(`${API_URL}/search?keyword=${search}`)
       .then(res => res.json())
       .then(data => setBills(data));
   };
 
   // ================= INVOICE =================
   const printInvoice = (id) => {
-    window.open(`http://localhost:8000/invoice/${id}`, "_blank");
+    window.open(`${API_URL}/invoice/${id}`, "_blank");
   };
 
   const clearForm = () => {
